@@ -179,3 +179,9 @@ private struct Hand {
     let old = try JSONDecoder().decode(PadZones.self, from: Data(#"{"side":0.15,"level":0.27}"#.utf8))
     #expect(old[.left] == 0.15 && old[.right] == 0.15 && old[.bottom] == 0.27 && old[.top] == 0.19)
 }
+
+@Test func nothingSwitchesTheMicrophoneOffByAccident() {
+    #expect(!CornerAction.usual.values.contains(.muteMicrophone))
+    #expect(!Trackpad.isMeant(.tapped(.bottomLeft), sinceKey: 0.3) && Trackpad.isMeant(.tapped(.bottomLeft), sinceKey: 5))
+    #expect(Trackpad.isMeant(.slide(.left, 0.1), sinceKey: 0.3))
+}

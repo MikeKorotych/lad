@@ -105,7 +105,9 @@ final class TouchReader: Sendable {
             let now = ProcessInfo.processInfo.systemUptime
             if !shared.hasFingers, !fingers.isEmpty { shared.anchor = CGEvent(source: nil)?.location ?? .zero }
             (shared.hasFingers, shared.seenAt) = (!fingers.isEmpty, now)
-            let new = shared.pad.look(fingers, isPressed: isPressed, now: now)
+            let new = shared.pad.look(fingers, isPressed: isPressed, now: now).filter {
+                Trackpad.isMeant($0, sinceKey: CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown))
+            }
             hold(&shared)
             let wasEmpty = shared.waiting.isEmpty
             for event in new {

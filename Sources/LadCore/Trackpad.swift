@@ -35,7 +35,8 @@ public enum CornerAction: String, Codable, CaseIterable, Sendable, Identifiable 
         }
     }
 
-    public static let usual: [Corner: CornerAction] = [.topLeft: .playPause, .topRight: .screenOff, .bottomLeft: .muteMicrophone, .bottomRight: .nextTrack]
+    /// The microphone is not here: a tap by accident would switch it off for hours, and nobody would notice before the next call.
+    public static let usual: [Corner: CornerAction] = [.topLeft: .playPause, .topRight: .screenOff, .bottomLeft: .nothing, .bottomRight: .nextTrack]
 }
 
 /// How far each edge reaches into the trackpad: the left and the right one as shares of its width, the top and the bottom one of its height.
@@ -82,6 +83,11 @@ public struct Trackpad: Sendable {
         case slide(PadEdge, Double)
         case slideEnded(PadEdge)
         case tapped(Corner)
+    }
+
+    /// Next to the keyboard the palms touch the corners by themselves, so right after a key a tap there means nothing.
+    public static func isMeant(_ event: Event, sinceKey: TimeInterval) -> Bool {
+        if case .tapped = event { sinceKey > 1 } else { true }
     }
 
     private enum Pair: Equatable { case none, watching, sliding(PadEdge), other }
