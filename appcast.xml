@@ -5,26 +5,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Lad</title>
     <sparkle:bundleIdentifier>com.mikekorotych.lad</sparkle:bundleIdentifier>
     <item>
-      <title>Lad 0.1</title>
-      <pubDate>Wed, 30 Dec 2026 16:49:06 +0000</pubDate>
-      <sparkle:version>1</sparkle:version>
-      <sparkle:shortVersionString>0.1</sparkle:shortVersionString>
+      <title>Lad 0.1.1</title>
+      <pubDate>Thu, 31 Dec 2026 03:47:58 +0000</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description sparkle:format="plain-text"><![CDATA[- The volume of every app, its own output, and an equalizer for every device.
-- YouTube Music from the menu bar: queue, playlists, shuffle and search. It plays in your Google Chrome.
-- The music steps back during a call, and a speaker does not take the microphone away.
-- The trackpad as a remote: two fingers along an edge for volume, brightness and switching apps, a double tap in a corner for play and pause. Each edge has a zone of its own size.
+      <description sparkle:format="plain-text"><![CDATA[- The microphone no longer goes off by accident: a double tap in the lower left corner of the trackpad does nothing until you choose an action for it.
+- Taps in the corners right after typing are ignored, so a palm next to the keyboard does not pause the music or darken the screen.
 
 ---
 
-- Гучність кожного застосунку, свій вивід для нього та еквалайзер для кожного пристрою.
-- YouTube Music просто з меню-бару: черга, плейлисти, перемішування й пошук. Грає у вашому Google Chrome.
-- Під час дзвінка музика стихає, а колонка не забирає мікрофон.
-- Тачпад як пульт: два пальці вздовж краю – гучність, яскравість і перемикання застосунків, подвійний дотик у куті – грати або пауза. Зона кожного краю налаштовується окремо.]]></description>
-      <enclosure url="https://github.com/MikeKorotych/lad/releases/download/v0.1/Lad-0.1.dmg" type="application/octet-stream" sparkle:edSignature="cjxeOwCadlMZPgMz8KXbqON8h5AfTgT8AT6q9gI6I4g4eb31dIY6sQ61WAs406r8toQHooLSglod09r1dPgvCw==" length="3800058"></enclosure>
+- Мікрофон більше не вимикається випадково: подвійний дотик у лівому нижньому куті тачпада нічого не робить, доки ви самі не виберете для нього дію.
+- Дотики в кутах одразу після друку ігноруються, тож долоня біля клавіатури не поставить музику на паузу й не погасить екран.]]></description>
+      <enclosure url="https://github.com/MikeKorotych/lad/releases/download/v0.1.1/Lad-0.1.1.dmg" type="application/octet-stream" sparkle:edSignature="CAmQ/mQe/XjeSVmTFd387poYi+sopCNu/CoXMWlV6DTDEbqgbm1pfiwStVcSWBFCzd0FkMgR1hDvZ0LaHz4hCw==" length="3801213"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: eI7KHyFD3LYfHI6wgbOeNbvyzPYGUt7APi75WSs5/jV2IWUiwBQf1X2+8MqhEp4K/m3/Rzkcd9fk1ZDgpSpKCA==
-length: 2356
+edSignature: uR7IqcH12Fx+IXQbdkjayUjoS6DVZmt5PIOdd/lNy9gXKLIynkLqtGTx+S0HHS7wBtMTKgmry4s3JskJWdzNAA==
+length: 1937
 -->
