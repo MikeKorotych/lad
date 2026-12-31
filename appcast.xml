@@ -5,22 +5,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Lad</title>
     <sparkle:bundleIdentifier>com.mikekorotych.lad</sparkle:bundleIdentifier>
     <item>
-      <title>Lad 0.1.1</title>
-      <pubDate>Thu, 31 Dec 2026 03:47:58 +0000</pubDate>
-      <sparkle:version>2</sparkle:version>
-      <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+      <title>Lad 0.2</title>
+      <pubDate>Thu, 31 Dec 2026 05:25:01 +0000</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>0.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description sparkle:format="plain-text"><![CDATA[- The microphone no longer goes off by accident: a double tap in the lower left corner of the trackpad does nothing until you choose an action for it.
-- Taps in the corners right after typing are ignored, so a palm next to the keyboard does not pause the music or darken the screen.
+      <description sparkle:format="plain-text"><![CDATA[- A mix from any track: music like it, started from the queue or from what is playing now.
+- If macOS refuses Lad access to Chrome although the permission is on, Lad now notices it and starts again by itself.
+- A new icon.
 
 ---
 
-- Мікрофон більше не вимикається випадково: подвійний дотик у лівому нижньому куті тачпада нічого не робить, доки ви самі не виберете для нього дію.
-- Дотики в кутах одразу після друку ігноруються, тож долоня біля клавіатури не поставить музику на паузу й не погасить екран.]]></description>
-      <enclosure url="https://github.com/MikeKorotych/lad/releases/download/v0.1.1/Lad-0.1.1.dmg" type="application/octet-stream" sparkle:edSignature="CAmQ/mQe/XjeSVmTFd387poYi+sopCNu/CoXMWlV6DTDEbqgbm1pfiwStVcSWBFCzd0FkMgR1hDvZ0LaHz4hCw==" length="3801213"></enclosure>
+- Мікс із будь-якого треку: схожа музика, запускається з черги або з того, що грає зараз.
+- Якщо macOS не пускає Лад до Chrome, хоча дозвіл увімкнено, Лад тепер сам це помічає й перезапускається.
+- Нова іконка.]]></description>
+      <enclosure url="https://github.com/MikeKorotych/lad/releases/download/v0.2/Lad-0.2.dmg" type="application/octet-stream" sparkle:edSignature="Ptgm6a5TsKYyPG8OC3uqH/YJfAmoUX5tM3srKp9/Qu5KUhthouVO3SB5Vv4kxkwv4RAYBmD7xS09weSZjktFCg==" length="4551446"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: uR7IqcH12Fx+IXQbdkjayUjoS6DVZmt5PIOdd/lNy9gXKLIynkLqtGTx+S0HHS7wBtMTKgmry4s3JskJWdzNAA==
-length: 1937
+edSignature: BGEf2Q//X4K4xwzIAtGxlcOnt21R9C6vw5XvzyWd5+u0LDGuiZq8R8l8kpQlKDUfhhCJvd/Dxs3dNrcVEWjeBw==
+length: 1733
 -->
