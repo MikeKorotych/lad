@@ -5,7 +5,7 @@ import SwiftUI
 /// Stands beside the window of System Settings and says what to press there. No app can press it instead of the person.
 @MainActor
 final class PermissionGuide {
-    static let argument = "--permission-given"
+    nonisolated static let argument = "--permission-given"
 
     private var window: NSPanel?
     private var following: Task<Void, Never>?
@@ -66,7 +66,7 @@ final class PermissionGuide {
     }
 
     /// Quits, and a shell that outlives the app opens it again. Right after the end macOS may refuse once.
-    static func startAgain() {
+    static func startAgain(_ argument: String = argument) {
         let shell = Process()
         shell.executableURL = URL(filePath: "/bin/sh")
         shell.arguments = ["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.1; done; for _ in 1 2 3 4 5 6 7 8 9 10; do sleep 0.5; open \"$2\" --args \"$3\" && break; done", "sh", String(ProcessInfo.processInfo.processIdentifier), Bundle.main.bundlePath, argument]

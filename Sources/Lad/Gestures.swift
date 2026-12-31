@@ -50,6 +50,7 @@ final class Gestures: ObservableObject {
             MainActor.assumeIsolated { self?.apply() }
         }
         apply()
+        if CommandLine.arguments.contains(ChromeAccess.argument) { plate.show(.text("checkmark.circle.fill", t("Готово: Chrome підключено", "Done: Chrome is connected"))) }
         if CommandLine.arguments.contains(PermissionGuide.argument) {
             // Started again right after the permission was given.
             if canHoldBack { plate.show(.text("checkmark.circle.fill", t("Готово: жести працюють повністю", "Done: the gestures work in full"))) } else if isOn { guide.show() }

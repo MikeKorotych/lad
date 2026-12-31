@@ -162,3 +162,15 @@ private func parse<Value: Decodable>(_ function: String, _ json: String) throws 
     #expect(auto.look(["mac", "display"], current: "display", isOn: true, now: start + 200) == nil)
     #expect(auto.look(["mac"], current: "display", isOn: false, now: start + 300) == nil)
 }
+
+@Test func mixStartsFromTheSameTrack() {
+    let context = JSContext()!
+    context.evaluateScript(PageScript.parsers)
+    context.evaluateScript("""
+    const list = [{ id: 'live', title: 'Star Rider (Live)', artist: 'Hällas • 6:50' }, { id: 'other', title: 'Star Rider', artist: 'Somebody • 3:00' }, { id: 'right', title: 'Star Rider', artist: 'Hällas • Excerpts • 6:42' }];
+    const id = (t, a) => (same(list, t, a) || {}).id || '';
+    """)
+    #expect(context.evaluateScript("id('Star rider ', 'Hällas • Album • 2017')").toString() == "right")
+    #expect(context.evaluateScript("id('Star Rider', '')").toString() == "other")
+    #expect(context.evaluateScript("id('Carry On', 'Hällas')").toString() == "")
+}

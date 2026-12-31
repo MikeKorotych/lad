@@ -51,7 +51,7 @@ The script builds `build/Lad.app`, signs it with the first certificate it finds 
 
 ## Music
 
-Lad controls YouTube Music in your own Google Chrome: the track, the queue, playlists, search and shuffle. It needs a tab with YouTube Music; other browsers are not supported.
+Lad controls YouTube Music in your own Google Chrome: the track, the queue, playlists, search, shuffle and a mix from any track. It needs a tab with YouTube Music; other browsers are not supported.
 
 <img src="docs/en/music.png" width="384" alt="The Music view"> <img src="docs/en/equalizer.png" width="384" alt="The EQ view">
 

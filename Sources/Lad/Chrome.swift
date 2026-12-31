@@ -12,6 +12,9 @@ enum Chrome {
 
     static let bundle = "com.google.Chrome"
 
+    /// Whether macOS lets this process talk to Chrome.
+    static func greet() throws { _ = try windows(process()) }
+
     static func process() throws -> pid_t {
         let all = NSRunningApplication.runningApplications(withBundleIdentifier: bundle).map(\.processIdentifier)
         guard let own = all.first(where: { Owner.isPersonal(Owner.arguments($0)) }) else { throw Problem.closed }
@@ -48,7 +51,8 @@ enum Chrome {
     }
 
     private static func windows(_ pid: pid_t) throws -> NSAppleEventDescriptor {
-        try send("core", "cnte", to: pid, direct: .null(), more: ["kocl": .init(typeCode: code("cwin"))])
+        if ChromeAccess.isRefusedForCheck { throw Problem.notAllowed }
+        return try send("core", "cnte", to: pid, direct: .null(), more: ["kocl": .init(typeCode: code("cwin"))])
     }
 
     // MARK: The words of Apple events

@@ -51,7 +51,7 @@ cd lad
 
 ## Музика
 
-Лад керує YouTube Music у вашому Google Chrome: трек, черга, плейлисти, пошук і перемішування. Потрібна вкладка з YouTube Music; інші браузери не підтримуються.
+Лад керує YouTube Music у вашому Google Chrome: трек, черга, плейлисти, пошук, перемішування й мікс із будь-якого треку. Потрібна вкладка з YouTube Music; інші браузери не підтримуються.
 
 <img src="docs/music.png" width="384" alt="Вкладка «Музика»"> <img src="docs/equalizer.png" width="384" alt="Вкладка EQ">
 

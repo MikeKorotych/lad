@@ -96,6 +96,14 @@ public enum PageScript {
         duck(to) { goal = to; until = Date.now() + 15000; if (!timer && goal !== duck) { last = Date.now() - 50; timer = setInterval(walk, 50); walk(); } return 'ok'; },
         playTrack: id => go({ watchEndpoint: { videoId: id, playlistId: 'RDAMVM' + id } }),
         playList: (id, params) => go({ watchPlaylistEndpoint: params ? { playlistId: id, params } : { playlistId: id } }),
+        // The rows of the queue do not tell which track they are, so it is looked up by its names: among the songs, then among the videos.
+        find: (id, title, artist) => later(id, (async () => {
+          for (const params of ['EgWKAQIIAWoKEAkQBRAKEAMQBA==', 'EgWKAQIQAWoKEAkQBRAKEAMQBA==']) {
+            const one = same(tracks(await ask('search', { query: title + ' ' + artist.split('•')[0], params })), title, artist);
+            if (one) return one.id;
+          }
+          throw new Error('not found');
+        })()),
         search: (id, query) => later(id, ask('search', { query, params: 'EgWKAQIIAWoKEAkQBRAKEAMQBA==' }).then(tracks)),
         lists: id => later(id, ask('browse', { browseId: 'FEmusic_liked_playlists' }).then(playlists)),
         take(id) { const a = answers[id]; if (!a) return ''; delete answers[id]; return JSON.stringify(a); },
@@ -118,6 +126,12 @@ public enum PageScript {
           const id = (x.playlistItemData || {}).videoId || (every(x.overlay, 'watchEndpoint', [])[0] || {}).videoId;
           return id ? { id, title: c[0] || '', artist: c[1] || '', art: thumb(x.thumbnail) } : null;
         }).filter(Boolean);
+      }
+      function plain(t) { return (t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
+      // Another track would start a mix that nobody asked for, so both names have to fit.
+      function same(list, title, artist) {
+        const name = plain(title), by = plain((artist || '').split('•')[0]);
+        return list.find(x => plain(x.title) === name && (!by || plain(x.artist).includes(by))) || null;
       }
       function playlists(j) {
         return every(j, 'musicTwoRowItemRenderer', []).map(x => {

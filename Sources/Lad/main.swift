@@ -6,6 +6,8 @@ if CommandLine.arguments.contains("--check") {
 } else if CommandLine.arguments.contains("--check-music") {
     Task { await Check.music() }
     RunLoop.main.run()
+} else if let place = CommandLine.arguments.firstIndex(of: ChromeAccess.probe), place + 1 < CommandLine.arguments.count {
+    ChromeAccess.answer(CommandLine.arguments[place + 1])
 } else if CommandLine.arguments.contains("--check-gestures") {
     Task { await Check.gestures() }
     NSApplication.shared.run()

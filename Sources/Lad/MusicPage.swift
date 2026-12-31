@@ -12,6 +12,8 @@ final class MusicPage: ObservableObject {
     @Published private(set) var found: [Track]?
     @Published private(set) var isSearching = false
     @Published private(set) var trouble: String?
+    /// The track whose mix is being looked for.
+    @Published private(set) var mixing: Track?
     /// The fader of the music, on top of the volume of the page itself.
     @Published var level: Level = Saved.read("music") ?? Level() {
         didSet {
@@ -28,6 +30,7 @@ final class MusicPage: ObservableObject {
 
     private let line = DispatchQueue(label: "com.mikekorotych.lad.chrome", qos: .userInitiated)
     nonisolated(unsafe) private var known: (pid: pid_t, tab: Chrome.Tab)?
+    private let access = ChromeAccess()
     private var asking: Task<Void, Never>?
     private var searching: Task<Void, Never>?
     private var isWatched = false
@@ -67,7 +70,10 @@ final class MusicPage: ObservableObject {
             let playing = try JSONDecoder().decode(Playing?.self, from: Data(try await call("state()").utf8))
             seenAt = Date()
             set(playing.map { $0.title.isEmpty ? .empty : .ready($0) } ?? .empty)
-        } catch let problem as Chrome.Problem { set(.problem(problem)) } catch { set(.empty) }
+        } catch let problem as Chrome.Problem {
+            set(.problem(problem))
+            if isWatched, problem == .notAllowed { access.look() }
+        } catch { set(.empty) }
         guard isWatched, case .ready = state else { return }
         do {
             let new = try JSONDecoder().decode(Queue.self, from: Data(try await call("queue()").utf8))
@@ -97,6 +103,18 @@ final class MusicPage: ObservableObject {
     func seek(_ time: Double) { act("seek(\(time))") }
     func jump(_ index: Int) { act("jump(\(index))", starts: true) }
     func play(_ track: Track) { act("playTrack(\(Self.quoted(track.id)))", starts: true) }
+    /// Starts anew from this track with others like it, as «Start mix» of the page does. The queue gives way to it.
+    func mix(_ track: Track) {
+        guard mixing == nil else { return }
+        (mixing, trouble) = (track, nil)
+        Task {
+            defer { mixing = nil }
+            do {
+                let id: String = try await answer { "find('\($0)', \(Self.quoted(track.title)), \(Self.quoted(track.artist)))" }
+                act("playTrack(\(Self.quoted(id)))", starts: true)
+            } catch { trouble = t("Не вдалося скласти мікс із «\(track.title)»", "No mix could be made from “\(track.title)”") }
+        }
+    }
     func play(_ list: Playlist, isMixed: Bool = false) {
         let mix = isMixed ? list.shuffle.map { ", " + Self.quoted($0) } ?? "" : ""
         act("playList(\(Self.quoted(list.id))\(mix))", starts: true)
